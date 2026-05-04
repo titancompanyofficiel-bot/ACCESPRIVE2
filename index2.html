@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Accès Privé</title>
+
+    <!-- Redirection automatique après 3 secondes -->
+    <meta http-equiv="refresh" content="3; url=https://sites.google.com/view/idschool/biographie">
+
+    <style>
+        body {
+            margin: 0;
+            background-color: black;
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+        }
+
+        .container {
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        h1 {
+            font-size: 2.5em;
+        }
+
+        p {
+            opacity: 0.7;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: white;
+            color: black;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: gray;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>ACCÈS PRIVÉ</h1>
+        <p>Vérification en cours...</p>
+
+        <button onclick="redirect()">Accéder maintenant</button>
+    </div>
+
+    <script>
+        function redirect() {
+            window.location.href = "https://ton-lien.com";
+        }
+    </script>
+</body>
+</html>
