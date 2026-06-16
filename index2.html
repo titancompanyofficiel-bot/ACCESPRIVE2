@@ -6,6 +6,9 @@
 
     <!-- Redirection automatique après 3 secondes -->
     <meta http-equiv="refresh" content="3; url=https://sites.google.com/view/idschool/biographie">
+    <noscript>
+        <meta http-equiv="refresh" content="0; url=https://sites.google.com/view/idschool/biographie">
+    </noscript>
 
     <style>
         body {
@@ -47,6 +50,12 @@
             background: gray;
         }
 
+        .error-message {
+            color: #ff6b6b;
+            margin-top: 15px;
+            display: none;
+        }
+
         @keyframes fadeIn {
             from { opacity: 0; }
             to { opacity: 1; }
@@ -59,12 +68,46 @@
         <h1>ACCÈS PRIVÉ</h1>
         <p>Vérification en cours...</p>
 
-        <button onclick="redirect()">Accéder maintenant</button>
+        <button id="redirect-btn">Accéder maintenant</button>
+        <p class="error-message" id="error-msg"></p>
+
+        <noscript>
+            <p><a href="https://sites.google.com/view/idschool/biographie" style="color:white;">Cliquez ici si la redirection ne fonctionne pas</a></p>
+        </noscript>
     </div>
 
     <script>
+        var REDIRECT_URL = "https://sites.google.com/view/idschool/biographie";
+
+        function showError(message) {
+            var el = document.getElementById("error-msg");
+            if (el) {
+                el.textContent = message;
+                el.style.display = "block";
+            }
+        }
+
+        window.onerror = function (msg, source, line) {
+            showError("Une erreur est survenue : " + msg);
+            return false;
+        };
+
         function redirect() {
-            window.location.href = "https://ton-lien.com";
+            try {
+                if (!REDIRECT_URL || typeof REDIRECT_URL !== "string") {
+                    throw new Error("URL de redirection invalide.");
+                }
+                window.location.href = REDIRECT_URL;
+            } catch (err) {
+                showError("Échec de la redirection : " + err.message);
+            }
+        }
+
+        var btn = document.getElementById("redirect-btn");
+        if (btn) {
+            btn.addEventListener("click", redirect);
+        } else {
+            showError("Le bouton de redirection est introuvable.");
         }
     </script>
 </body>
